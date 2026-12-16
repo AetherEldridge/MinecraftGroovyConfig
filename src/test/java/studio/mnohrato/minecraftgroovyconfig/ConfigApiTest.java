@@ -25,7 +25,7 @@ class ConfigApiTest
 	)
 	throws Exception
 	{
-		ConfigDocument config = ConfigReader.read( Path.of( "draft/test", "app.cfg.groovy" ) );
+		GroovyConfigDocument config = GroovyConfigReader.read( Path.of( "draft/test", "app.cfg.groovy" ) );
 		
 		assertEquals( "garden-planner", config.get( "name" ) );
 		assertEquals( 3, config.require( "version", Integer.class ) );
@@ -51,11 +51,11 @@ class ConfigApiTest
 		assertEquals( 42, callbacks.get( 1 ).call( 21 ) );
 		
 		Path target = directory.resolve( "copy.cfg.groovy" );
-		ConfigWriter.write( config, target );
-		ConfigDocument reread = ConfigReader.read( target );
+		GroovyConfigWriter.write( config, target );
+		GroovyConfigDocument reread = GroovyConfigReader.read( target );
 		
-		assertEquals( ConfigWriter.toText( config ), Files.readString( target ) );
-		assertEquals( ConfigWriter.toText( config ), ConfigWriter.toText( reread ) );
+		assertEquals( GroovyConfigWriter.toText( config ), Files.readString( target ) );
+		assertEquals( GroovyConfigWriter.toText( config ), GroovyConfigWriter.toText( reread ) );
 		assertEquals( 4, reread.require( "database.pool.size", Integer.class ) );
 		assertTrue( reread.require( "onStart", Action.class )
 			.call( "evening" ).toString( ).startsWith( "starting evening at " ) );
@@ -67,7 +67,7 @@ class ConfigApiTest
 		@NonNull Path directory
 	)
 	{
-		ConfigDocument config = new ConfigDocument( );
+		GroovyConfigDocument config = new GroovyConfigDocument( );
 		config.put( "name", "built-in-java" );
 		config.put( "numbers", java.util.List.of( 1, 2, 3 ) );
 		config.put( "shout", Action.of( "{ text -> text.toUpperCase() }" ) );
@@ -77,8 +77,8 @@ class ConfigApiTest
 		assertEquals( "HELLO", shout.call( "hello" ) );
 		
 		Path target = directory.resolve( "manual.cfg.groovy" );
-		ConfigWriter.write( config, target );
-		ConfigDocument reread = ConfigReader.read( target );
+		GroovyConfigWriter.write( config, target );
+		GroovyConfigDocument reread = GroovyConfigReader.read( target );
 		
 		assertEquals( "built-in-java", reread.get( "name" ) );
 		assertEquals( java.util.List.of( 1, 2, 3 ), reread.get( "numbers" ) );
@@ -89,14 +89,42 @@ class ConfigApiTest
 	@Test
 	void reportsHelpfulErrorsFromJava( )
 	{
-		ConfigDocument config = new ConfigDocument( );
+		GroovyConfigDocument config = new GroovyConfigDocument( );
 		config.put( "bad-key", 1 );
-		ConfigException error = assertThrows( ConfigException.class, ( ) -> ConfigWriter.toText( config ) );
+		GroovyConfigException error = assertThrows( GroovyConfigException.class, ( ) -> GroovyConfigWriter.toText( config ) );
 		assertTrue( error.getMessage( ).contains( "bad-key" ) );
 		
-		ConfigDocument readable = ConfigReader.parse( "title = 'ok'\n" );
+		GroovyConfigDocument readable = GroovyConfigReader.parse( "title = 'ok'\n" );
 		assertEquals( "ok", readable.get( "title" ) );
-		ConfigException missing = assertThrows( ConfigException.class, ( ) -> readable.path( "title.length" ) );
+		GroovyConfigException missing = assertThrows( GroovyConfigException.class, ( ) -> readable.path( "title.length" ) );
 		assertTrue( missing.getMessage( ).contains( "title.length" ) );
+	}
+	
+	@Test
+	void buildsAndGeneratesFromAConfigSpec(
+		@TempDir
+		@NonNull Path directory
+	)
+	throws Exception
+	{
+		GroovyConfigSpec spec = new GroovyConfigSpec.Builder( )
+			.define( "name", "spec-java" )
+			.push( "server" )
+			.define( "port", 8080 )
+			.pop( )
+			.build( );
+		
+		GroovyConfigDocument defaults = spec.createDefaultDocument( );
+		assertEquals( "spec-java", defaults.get( "name" ) );
+		assertEquals( 8080, defaults.path( "server.port" ) );
+		
+		Path target = directory.resolve( "generated/spec.cfg.groovy" );
+		assertTrue( spec.ensureFile( target ) );
+		assertFalse( spec.ensureFile( target ) );
+		assertEquals( GroovyConfigWriter.toText( defaults ), Files.readString( target ) );
+		
+		GroovyConfigDocument loaded = spec.load( target );
+		assertEquals( "spec-java", loaded.get( "name" ) );
+		assertEquals( 8080, loaded.path( "server.port" ) );
 	}
 }

@@ -12,7 +12,7 @@ import org.codehaus.groovy.control.customizers.CompilationCustomizer
 /**
  * 编译期改写器：把 {@code action { ... }} 变成
  * {@code action({ ... }, "{ ... }")}，让运行时同时拿到闭包对象和它的源码。
- * <p>
+ * <br/>
  * 在 CANONICALIZATION 阶段，AST 已经完整，位置信息也还保留着，
  * 因此可以按行列从原始文本中截出闭包字面量。这个改写只针对名为
  * {@code action}、且只带一个闭包参数的方法调用。
@@ -24,7 +24,9 @@ class ActionSourceCapture extends CompilationCustomizer
 	private final Set<ClassNode> visited = Collections.newSetFromMap( new IdentityHashMap<ClassNode, Boolean>( ) )
 	private boolean importsCollected = false
 	
-	/** 源文件中显式写出的 import，按出现顺序保存。 */
+	/**
+	 * 源文件中显式写出的 import，按出现顺序保存。 
+	 */
 	final List<String> imports = [ ]
 	
 	ActionSourceCapture( String text )
@@ -63,7 +65,9 @@ class ActionSourceCapture extends CompilationCustomizer
 		}
 	}
 	
-	/** 由 {@link ActionCallRewriter} 在遍历每个方法调用时回调。 */
+	/**
+	 * 由 {@link ActionCallRewriter} 在遍历每个方法调用时回调。 
+	 */
 	void rewrite( MethodCallExpression call )
 	{
 		if( call.methodAsString != 'action' || !( call.arguments instanceof TupleExpression ) ) return
@@ -119,6 +123,6 @@ class ActionSourceCapture extends CompilationCustomizer
 	
 	static void throwWith( String message )
 	{
-		throw new ConfigException( message )
+		throw new GroovyConfigException( message )
 	}
 }

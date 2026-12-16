@@ -3,7 +3,6 @@ package studio.mnohrato.minecraftgroovyconfig.cfgio;
 import groovy.lang.Closure;
 import groovy.lang.GroovyShell;
 import org.codehaus.groovy.control.CompilationFailedException;
-import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -106,11 +105,11 @@ public final class Action
 			GroovyShell shell = new GroovyShell( Action.class.getClassLoader( ) );
 			Object result = shell.evaluate( "return " + source );
 			if( result instanceof Closure< ? > parsed ) return parsed;
-			throw new ConfigException( "The action source code wasn't evaluated into a closure:" + source );
+			throw new GroovyConfigException( "The action source code wasn't evaluated into a closure:" + source );
 		}
 		catch( CompilationFailedException e )
 		{
-			throw new ConfigException( "Action source code cannot be compiled:" + source, e );
+			throw new GroovyConfigException( "Action source code cannot be compiled:" + source, e );
 		}
 	}
 	

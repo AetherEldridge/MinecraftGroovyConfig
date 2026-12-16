@@ -3,15 +3,14 @@ package studio.mnohrato.minecraftgroovyconfig
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import studio.mnohrato.minecraftgroovyconfig.cfgio.Action
-import studio.mnohrato.minecraftgroovyconfig.cfgio.ConfigDocument
-import studio.mnohrato.minecraftgroovyconfig.cfgio.ConfigReader
-import studio.mnohrato.minecraftgroovyconfig.cfgio.ConfigWriter
+import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigReader
+import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter
+import studio.mnohrato.minecraftgroovyconfig.cfgio.RawValue
 import studio.mnohrato.minecraftgroovyconfig.example.Endpoint
 import studio.mnohrato.minecraftgroovyconfig.example.LogLevel
 import studio.mnohrato.minecraftgroovyconfig.example.RetryPolicy
 
-import java.math.BigDecimal
-import java.math.BigInteger
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -20,7 +19,7 @@ import java.time.LocalDate
 import static org.junit.jupiter.api.Assertions.assertEquals
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class ConfigWriterTest
+class GroovyConfigWriterTest
 {
 	@Test
 	void roundTripsEverySupportedValueKind()
@@ -71,12 +70,12 @@ callbacks = [
 ]
 '''
 		
-		ConfigDocument first = ConfigReader.parse( source )
-		String text = ConfigWriter.toText( first )
-		ConfigDocument second = ConfigReader.parse( text )
+		GroovyConfigDocument first = GroovyConfigReader.parse( source )
+		String text = GroovyConfigWriter.toText( first )
+		GroovyConfigDocument second = GroovyConfigReader.parse( text )
 		
 		assertEquals( first.imports, second.imports )
-		assertEquals( text, ConfigWriter.toText( second ) )
+		assertEquals( text, GroovyConfigWriter.toText( second ) )
 		
 		// 类型保真：不仅值相等，运行时类型也要一致。
 		assertEquals( first.text, second.text )
@@ -121,10 +120,10 @@ callbacks = [
 			Path directory
 	) throws Exception
 	{
-		ConfigDocument config = new ConfigDocument( )
+		GroovyConfigDocument config = new GroovyConfigDocument( )
 		config.addImport( "import java.util.concurrent.TimeUnit" )
 		config.put( "name", "manual" )
-		config.put( "server", new ConfigDocument( [ host: "127.0.0.1", port: 9000 ] ) )
+		config.put( "server", new GroovyConfigDocument( [ host: "127.0.0.1", port: 9000 ] ) )
 		config.put(
 			"handlers", [ "first",
 			              Action.of( "{ event -> 'handled ' + event }" ) ]
@@ -132,11 +131,11 @@ callbacks = [
 		config.put( "step", Action.of( "value -> value + 1" ) )
 		
 		Path target = directory.resolve( "nested/config.cfg.groovy" )
-		ConfigWriter.write( config, target )
+		GroovyConfigWriter.write( config, target )
 		String text = Files.readString( target, StandardCharsets.UTF_8 )
 		
 		assertTrue( text.contains( "step = action { value -> value + 1 }\n" ) )
-		ConfigDocument reread = ConfigReader.read( target )
+		GroovyConfigDocument reread = GroovyConfigReader.read( target )
 		assertEquals( "manual", reread.name )
 		assertEquals( 9000, reread.server.port )
 		assertEquals( "handled x", reread.handlers[ 1 ].call( "x" ) )
@@ -147,27 +146,27 @@ callbacks = [
 	@Test
 	void writesEmptyAndImportOnlyDocuments()
 	{
-		assertEquals( "", ConfigWriter.toText( new ConfigDocument( ) ) )
+		assertEquals( "", GroovyConfigWriter.toText( new GroovyConfigDocument( ) ) )
 		
-		ConfigDocument importsOnly = new ConfigDocument( )
+		GroovyConfigDocument importsOnly = new GroovyConfigDocument( )
 		importsOnly.addImport( "import java.time.LocalDate" )
-		assertEquals( "import java.time.LocalDate\n", ConfigWriter.toText( importsOnly ) )
-		assertEquals( "", ConfigWriter.toText( ConfigReader.parse( "// only a comment\n" ) ) )
+		assertEquals( "import java.time.LocalDate\n", GroovyConfigWriter.toText( importsOnly ) )
+		assertEquals( "", GroovyConfigWriter.toText( GroovyConfigReader.parse( "// only a comment\n" ) ) )
 	}
 	
 	@Test
 	void writesEmptyBlocksAndHandlesWindowsLineEndings()
 	{
-		ConfigDocument emptyBlock = ConfigReader.parse( "server {\n}\n" )
-		assertEquals( "server {\n}\n", ConfigWriter.toText( emptyBlock ) )
-		assertEquals( "server {\n}\n", ConfigWriter.toText( ConfigReader.parse( ConfigWriter.toText( emptyBlock ) ) ) )
+		GroovyConfigDocument emptyBlock = GroovyConfigReader.parse( "server {\n}\n" )
+		assertEquals( "server {\n}\n", GroovyConfigWriter.toText( emptyBlock ) )
+		assertEquals( "server {\n}\n", GroovyConfigWriter.toText( GroovyConfigReader.parse( GroovyConfigWriter.toText( emptyBlock ) ) ) )
 		
 		String crlf = "onStart = action { event ->\r\n    event.toUpperCase()\r\n}\r\nserver {\r\n    port = 8080\r\n}\r\n"
-		ConfigDocument windows = ConfigReader.parse( crlf )
+		GroovyConfigDocument windows = GroovyConfigReader.parse( crlf )
 		assertEquals( "START", windows.onStart.call( "start" ) )
 		assertEquals( 8080, windows.server.port )
 		assertEquals( "{ event ->\r\n    event.toUpperCase()\r\n}", windows.onStart.source )
-		assertEquals( windows.server.port, ConfigReader.parse( ConfigWriter.toText( windows ) ).server.port )
+		assertEquals( windows.server.port, GroovyConfigReader.parse( GroovyConfigWriter.toText( windows ) ).server.port )
 	}
 	
 	@Test
@@ -178,22 +177,22 @@ factory = action { prefix ->
     [prefix: prefix, inner: action { value -> prefix + value }]
 }
 '''
-		ConfigDocument config = ConfigReader.parse( source )
+		GroovyConfigDocument config = GroovyConfigReader.parse( source )
 		Action factory = ( Action )config.factory
 		Map built = ( Map )factory.call( "a-" )
 		assertEquals( "a-b", built.inner.call( "b" ) )
 		assertEquals( "{ value -> prefix + value }", built.inner.source )
 		
-		String text = ConfigWriter.toText( config )
-		ConfigDocument reread = ConfigReader.parse( text )
+		String text = GroovyConfigWriter.toText( config )
+		GroovyConfigDocument reread = GroovyConfigReader.parse( text )
 		assertEquals( "x-y", ( ( Map )reread.factory.call( "x-" ) ).inner.call( "y" ) )
-		assertEquals( text, ConfigWriter.toText( reread ) )
+		assertEquals( text, GroovyConfigWriter.toText( reread ) )
 	}
 	
 	@Test
 	void keepsStarAndStaticStarImportsInOrder()
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 			'''import static java.util.Collections.*
 import java.time.*
 import static java.util.Collections.emptyList
@@ -207,10 +206,29 @@ importsWork = [LocalDate, emptyList()]
 			  "import java.time.*",
 			  "import static java.util.Collections.emptyList" ], config.imports
 		)
-		String text = ConfigWriter.toText( config )
+		String text = GroovyConfigWriter.toText( config )
 		assertTrue( text.startsWith( "import static java.util.Collections.*\nimport java.time.*\nimport static java.util.Collections.emptyList\n\n" ) )
-		ConfigDocument reread = ConfigReader.parse( text )
+		GroovyConfigDocument reread = GroovyConfigReader.parse( text )
 		assertEquals( config.imports, reread.imports )
 		assertEquals( config.importsWork, reread.importsWork )
+	}
+	
+	@Test
+	void writesRawValuesVerbatim()
+	{
+		GroovyConfigDocument config = new GroovyConfigDocument( )
+		config.put( "pattern", RawValue.of( 'java.util.regex.Pattern.compile("a*b")' ) )
+		config.put( "values", [ RawValue.of( "1 + 1" ), 2 ] )
+		
+		String text = GroovyConfigWriter.toText( config )
+		assertEquals(
+			'pattern = java.util.regex.Pattern.compile("a*b")\n' +
+				'values = [1 + 1, 2]\n',
+			text
+		)
+		
+		GroovyConfigDocument reread = GroovyConfigReader.parse( text )
+		assertEquals( "a*b", reread.pattern.pattern( ) )
+		assertEquals( [ 2, 2 ], reread.values )
 	}
 }

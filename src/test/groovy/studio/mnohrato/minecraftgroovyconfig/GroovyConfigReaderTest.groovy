@@ -7,12 +7,12 @@ import studio.mnohrato.minecraftgroovyconfig.example.ServerSettings
 
 import static org.junit.jupiter.api.Assertions.*
 
-class ConfigReaderTest
+class GroovyConfigReaderTest
 {
 	@Test
 	void readsBasicLiteralsAndCollections()
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 '''
 title = "Garden"
 port = 8080
@@ -37,13 +37,13 @@ nested = [list: [1, 2], map: [x: true]]
 		assertEquals( [ list: [ 1, 2 ], map: [ x: true ] ], config.get( "nested" ) )
 		assertEquals( 8080, config.port )
 		assertEquals( [ 1, 2 ], config.path( "nested.list" ) )
-		assertThrows( ConfigException ) { config.path( "nested.missing" ) }
+		assertThrows( GroovyConfigException ) { config.path( "nested.missing" ) }
 	}
 	
 	@Test
 	void readsNestedBlocks() throws Exception
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 '''
 name = "demo"
 
@@ -70,7 +70,7 @@ pipeline {
 	@Test
 	void blockClosureCanUseExplicitReceiver()
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 '''
 server {
 	it.host = "example.org"
@@ -88,7 +88,7 @@ client { c -> c.timeout = 30 }
 	@Test
 	void readsClassLiteralsAndInstances()
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 '''
 import studio.mnohrato.minecraftgroovyconfig.example.RetryPolicy
 import studio.mnohrato.minecraftgroovyconfig.example.ServerSettings
@@ -112,7 +112,7 @@ retry = new RetryPolicy(3, 250L)
 	@Test
 	void readsAndCallsActions()
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 '''
 greeting = "hello"
 onStart = action { event -> greeting + ", " + event + "!" }
@@ -140,7 +140,7 @@ onStop = action { events ->
 	@Test
 	void keepsImportsForRoundTrip()
 	{
-		ConfigDocument config = ConfigReader.parse(
+		GroovyConfigDocument config = GroovyConfigReader.parse(
 			'''
 import java.time.LocalDate
 import static java.util.Collections.emptyList
@@ -154,9 +154,9 @@ onStart = action { LocalDate.of(2026, 12, 16).toString() }
 			[ "import java.time.LocalDate", "import static java.util.Collections.emptyList" ],
 			config.imports
 		)
-		String text = ConfigWriter.toText( config )
+		String text = GroovyConfigWriter.toText( config )
 		assertTrue( text.startsWith( "import java.time.LocalDate\nimport static java.util.Collections.emptyList\n\n" ) )
-		ConfigDocument reread = ConfigReader.parse( text )
+		GroovyConfigDocument reread = GroovyConfigReader.parse( text )
 		assertEquals( config.imports, reread.imports )
 		assertEquals( config.types, reread.types )
 		assertEquals( "2026-12-16", reread.onStart.call( ) )

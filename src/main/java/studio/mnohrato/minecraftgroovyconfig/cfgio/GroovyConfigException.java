@@ -6,14 +6,14 @@ package studio.mnohrato.minecraftgroovyconfig.cfgio;
  * 读取阶段的语法错误、求值错误，以及写入阶段遇到不支持的值，
  * 都会被包装成这个异常，方便调用方只处理一种异常类型。
  */
-public class ConfigException extends RuntimeException
+public class GroovyConfigException extends RuntimeException
 {
-	public ConfigException( String message )
+	public GroovyConfigException( String message )
 	{
 		super( message );
 	}
 	
-	public ConfigException( String message, Throwable cause )
+	public GroovyConfigException( String message, Throwable cause )
 	{
 		super( message , cause );
 	}

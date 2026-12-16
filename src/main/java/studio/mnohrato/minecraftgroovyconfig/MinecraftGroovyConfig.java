@@ -17,6 +17,5 @@ public class MinecraftGroovyConfig
 	
 	public MinecraftGroovyConfig( @NotNull FMLJavaModLoadingContext ctx )
 	{
-		ctx.registerConfig( ModConfig.Type.COMMON, MCGCConfig.spec( ), "mcgc/common.toml" );
 	}
 }

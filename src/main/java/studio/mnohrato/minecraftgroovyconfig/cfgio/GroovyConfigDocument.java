@@ -13,16 +13,16 @@ import java.util.*;
  * 选择 Java 实现是为了让配置模型保持简单、稳定；Groovy 负责把脚本文本
  * 变成这些值，并把这些值再写回脚本文本。
  */
-public class ConfigDocument extends GroovyObjectSupport
+public class GroovyConfigDocument extends GroovyObjectSupport
 {
 	private final LinkedHashMap< String, Object > entries = new LinkedHashMap<>( );
 	private final List< String > imports = new ArrayList<>( );
 	
-	public ConfigDocument( )
+	public GroovyConfigDocument( )
 	{
 	}
 	
-	public ConfigDocument( Map< String, ? > initialEntries )
+	public GroovyConfigDocument( Map< String, ? > initialEntries )
 	{
 		Objects.requireNonNull( initialEntries, "initialEntries" );
 		initialEntries.forEach( this::put );
@@ -102,24 +102,24 @@ public class ConfigDocument extends GroovyObjectSupport
 	public Object path( String dottedPath )
 	{
 		Objects.requireNonNull( dottedPath, "dottedPath" );
-		if( dottedPath.isEmpty( ) ) throw new ConfigException( "Path cannot be empty" );
+		if( dottedPath.isEmpty( ) ) throw new GroovyConfigException( "Path cannot be empty" );
 		
 		Object current = this;
 		for( String segment : dottedPath.split( "\\.", -1 ) )
 		{
-			if( current instanceof ConfigDocument document )
+			if( current instanceof GroovyConfigDocument document )
 			{
-				if( !document.containsKey( segment ) ) throw new ConfigException( "Path '%s' does not exist: key '%s' not found".formatted( dottedPath, segment ) );
+				if( !document.containsKey( segment ) ) throw new GroovyConfigException( "Path '%s' does not exist: key '%s' not found".formatted( dottedPath, segment ) );
 				current = document.get( segment );
 			}
 			else if( current instanceof Map< ?, ? > map )
 			{
-				if( !map.containsKey( segment ) ) throw new ConfigException( "Path '%s' does not exist: key '%s' not found".formatted( dottedPath, segment ) );
+				if( !map.containsKey( segment ) ) throw new GroovyConfigException( "Path '%s' does not exist: key '%s' not found".formatted( dottedPath, segment ) );
 				current = map.get( segment );
 			}
 			else
 			{
-				throw new ConfigException( "Cannot continue down the path '%s': the parent of '%s' is neither a config block nor a Map".formatted( dottedPath, segment ) );
+				throw new GroovyConfigException( "Cannot continue down the path '%s': the parent of '%s' is neither a config block nor a Map".formatted( dottedPath, segment ) );
 			}
 		}
 		return current;
@@ -133,7 +133,7 @@ public class ConfigDocument extends GroovyObjectSupport
 		if( !type.isInstance( value ) )
 		{
 			String actual = value == null ? "null" : value.getClass( ).getName( );
-			throw new ConfigException( "The path '%s' was expected to be of type %s, but it is actually %s".formatted( dottedPath, type.getSimpleName( ), actual ) );
+			throw new GroovyConfigException( "The path '%s' was expected to be of type %s, but it is actually %s".formatted( dottedPath, type.getSimpleName( ), actual ) );
 		}
 		return type.cast( value );
 	}
@@ -174,7 +174,7 @@ public class ConfigDocument extends GroovyObjectSupport
 	public boolean equals( Object other )
 	{
 		if( this == other ) return true;
-		if( !( other instanceof ConfigDocument that ) ) return false;
+		if( !( other instanceof GroovyConfigDocument that ) ) return false;
 		return entries.equals( that.entries ) && imports.equals( that.imports );
 	}
 	

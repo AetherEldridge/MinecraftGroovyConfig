@@ -7,7 +7,7 @@ import org.codehaus.groovy.control.SourceUnit
 /**
  * 遍历一个类中的方法调用，把符合条件的 {@code action { ... }} 交给
  * {@link ActionSourceCapture} 改写。
- * <p>
+ * <br/>
  * 单独放一个类而不是写成匿名内部类，是为了让教程代码更短、更直白，
  * 也避开 Groovy 6 解析器在“匿名内部类 + 后续闭包”组合上的一处解析问题。
  */

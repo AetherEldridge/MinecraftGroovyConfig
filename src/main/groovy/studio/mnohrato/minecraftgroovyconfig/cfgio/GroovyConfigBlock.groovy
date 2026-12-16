@@ -8,11 +8,11 @@ package studio.mnohrato.minecraftgroovyconfig.cfgio
  *     <li>{@code action { ... }} 走 {@link #action}，生成 {@link Action}。</li>
  * </ul>
  */
-class ConfigBlock extends GroovyObjectSupport
+class GroovyConfigBlock extends GroovyObjectSupport
 {
-	private final ConfigDocument node
+	private final GroovyConfigDocument node
 	
-	ConfigBlock( ConfigDocument node )
+	GroovyConfigBlock( GroovyConfigDocument node )
 	{
 		this.node = node
 	}
@@ -54,13 +54,15 @@ class ConfigBlock extends GroovyObjectSupport
 		Action.from( body )
 	}
 	
-	/** 处理 {@code 块名 { ... }}：创建一个子文档，并在该子文档上执行闭包。 */
+	/**
+	 * 处理 {@code 块名 { ... }}：创建一个子文档，并在该子文档上执行闭包。
+	 */
 	def methodMissing( String name, Object args )
 	{
 		Object[] values = unpack( args )
 		if( values.length == 1 && values[ 0 ] instanceof Closure )
 		{
-			ConfigDocument child = new ConfigDocument( )
+			GroovyConfigDocument child = new GroovyConfigDocument( )
 			this.@node.put( name, child )
 			runBlock( name, child, ( Closure )values[ 0 ] )
 			return child
@@ -68,9 +70,9 @@ class ConfigBlock extends GroovyObjectSupport
 		throw new MissingMethodException( name, getClass( ), values )
 	}
 	
-	static void runBlock( String name, ConfigDocument child, Closure body )
+	static void runBlock( String name, GroovyConfigDocument child, Closure body )
 	{
-		ConfigBlock delegate = new ConfigBlock( child )
+		GroovyConfigBlock delegate = new GroovyConfigBlock( child )
 		Closure copy = ( Closure )body.clone( )
 		copy.delegate = delegate
 		copy.resolveStrategy = Closure.DELEGATE_FIRST
@@ -84,11 +86,13 @@ class ConfigBlock extends GroovyObjectSupport
 		}
 		else
 		{
-			throw new ConfigException( "The closure in the '$name' configuration block can only declare one parameter at most" )
+			throw new GroovyConfigException( "The closure in the '$name' configuration block can only declare one parameter at most" )
 		}
 	}
 	
-	/** Groovy 会把变参打包成 Object[]；个别调用路径会再多包一层。 */
+	/**
+	 * Groovy 会把变参打包成 Object[]；个别调用路径会再多包一层。
+	 */
 	private static Object[] unpack( Object args )
 	{
 		if( args instanceof Object[] ) return ( Object[] )args
