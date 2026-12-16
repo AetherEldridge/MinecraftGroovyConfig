@@ -1,10 +1,10 @@
-package studio.mnohrato.minecraftgroovyconfig.cfgio
+package studio.mnohrato.minecraftgroovyconfig.api
 
 
 import org.codehaus.groovy.control.CompilationFailedException
 import org.codehaus.groovy.control.CompilerConfiguration
-import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
-import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+import studio.mnohrato.minecraftgroovyconfig.cfgio.ActionSourceCapture
+import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigScript
 
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files

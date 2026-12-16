@@ -1,7 +1,8 @@
-package studio.mnohrato.minecraftgroovyconfig.cfgio
+package studio.mnohrato.minecraftgroovyconfig.api
 
-import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
-import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+
+import studio.mnohrato.minecraftgroovyconfig.cfgio.Action
+import studio.mnohrato.minecraftgroovyconfig.cfgio.RawValue
 
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Modifier

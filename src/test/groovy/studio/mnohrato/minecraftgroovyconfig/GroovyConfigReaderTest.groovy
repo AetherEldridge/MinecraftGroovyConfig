@@ -3,6 +3,8 @@ package studio.mnohrato.minecraftgroovyconfig
 import org.junit.jupiter.api.Test
 import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
 import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigReader
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigWriter
 import studio.mnohrato.minecraftgroovyconfig.cfgio.*
 import studio.mnohrato.minecraftgroovyconfig.example.RetryPolicy
 import studio.mnohrato.minecraftgroovyconfig.example.ServerSettings

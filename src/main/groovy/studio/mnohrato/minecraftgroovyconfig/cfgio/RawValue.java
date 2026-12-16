@@ -1,7 +1,7 @@
 package studio.mnohrato.minecraftgroovyconfig.cfgio;
 
 import org.jetbrains.annotations.NotNull;
-import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigSpec;
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigSpec;import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigWriter;
 
 /**
  * 直接写入配置文件的 Groovy 源码片段。
