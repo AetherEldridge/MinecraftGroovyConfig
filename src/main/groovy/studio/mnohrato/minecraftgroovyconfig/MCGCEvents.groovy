@@ -15,6 +15,7 @@ class MCGCEvents
 	@SubscribeEvent
 	static void onPlayerJoin( @NotNull PlayerEvent.PlayerLoggedInEvent event )
 	{
-		event.getEntity( ).sendSystemMessage( ( Component )( MCGCConfig.getPropertyAsClosureAndCall( "sendMessage", event ) ) );
+		if( !MCGCConfig.getPropertyAs( "sendMessageWhenLoggingIn" , Boolean.class ) ) return
+		event.getEntity( ).sendSystemMessage( ( Component )( MCGCConfig.getPropertyAsClosureAndCall( "loginMessage", event ) ) )
 	}
 }

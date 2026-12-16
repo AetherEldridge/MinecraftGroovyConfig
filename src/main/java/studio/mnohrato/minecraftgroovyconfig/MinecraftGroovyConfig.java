@@ -14,7 +14,7 @@ public class MinecraftGroovyConfig
 	public static final String MOD_ID = "minecraftgroovyconfig";
 	public static final Logger LOGGER = LogUtils.getLogger( );
 	
-	public MinecraftGroovyConfig( @NotNull FMLJavaModLoadingContext ctx )
+	public MinecraftGroovyConfig( @NotNull FMLJavaModLoadingContext ignored )
 	{
 	}
 }

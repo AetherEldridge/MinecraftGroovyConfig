@@ -1,5 +1,6 @@
 package studio.mnohrato.minecraftgroovyconfig.cfgio;
 
+import org.jetbrains.annotations.NotNull;
 import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigSpec;
 
 /**
@@ -26,6 +27,7 @@ public final class RawValue
 	 * @param source 一段 Groovy 表达式源码，例如 {@code "1 << 20"} 或 {@code "new Foo(1, 2)"}
 	 * @throws IllegalArgumentException 源码为 {@code null} 或空白时抛出
 	 */
+	@NotNull
 	public static RawValue of( String source )
 	{
 		if( source == null || source.isBlank( ) ) throw new IllegalArgumentException( "source cannot be null or blank" );

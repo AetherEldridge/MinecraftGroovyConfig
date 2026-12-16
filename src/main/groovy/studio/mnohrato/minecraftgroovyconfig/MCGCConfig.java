@@ -22,8 +22,9 @@ public class MCGCConfig
 	{
 		BUILDER = new GroovyConfigSpec.Builder( );
 		BUILDER.importClass( Component.class );
+		BUILDER.define( "sendMessageWhenLoggingIn" , true );
 		BUILDER.defineRawAction(
-			"sendMessage",
+			"loginMessage",
 			"{ event -> Component.translatable( \"massage.minecraftgroovyconfig.warn.experimental\" ) }\n"
 		);
 		SPEC = BUILDER.build( );

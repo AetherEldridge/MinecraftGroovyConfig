@@ -3,6 +3,7 @@ loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
 
 [[mods]]
+logoFile = "img.png"
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"

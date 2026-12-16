@@ -47,11 +47,17 @@ class GroovyConfigBlock extends GroovyObjectSupport
 		this.@node.put( name, value )
 	}
 	
+	@SuppressWarnings(
+		value = 'GrMethodMayBeStatic'
+	)
 	def action( Closure body, String source )
 	{
 		Action.of( body, source )
 	}
 	
+	@SuppressWarnings(
+		value = 'GrMethodMayBeStatic'
+	)
 	def action( Closure body )
 	{
 		Action.from( body )
