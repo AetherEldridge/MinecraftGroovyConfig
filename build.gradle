@@ -3,7 +3,7 @@ buildscript {
 		maven {
 			url = 'https://repo.spongepowered.org/repository/maven-public/'
 		}
-		mavenCentral()
+		mavenCentral( )
 	}
 	dependencies {
 		classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
@@ -13,6 +13,7 @@ buildscript {
 plugins {
 	id 'eclipse'
 	id 'idea'
+	id 'groovy'
 	id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
 }
 
@@ -36,11 +37,11 @@ minecraft {
 	
 	runs {
 		configureEach {
-			workingDirectory project.file('run')
+			workingDirectory project.file( 'run' )
 			property 'forge.logging.markers', 'REGISTRIES'
 			property 'forge.logging.console.level', 'debug'
 			mods {
-				"${mod_id}" {
+				"${ mod_id }" {
 					source sourceSets.main
 				}
 			}
@@ -60,37 +61,40 @@ minecraft {
 		}
 		
 		data {
-			workingDirectory project.file('run-data')
-			args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+			workingDirectory project.file( 'run-data' )
+			args '--mod', mod_id, '--all', '--output', file( 'src/generated/resources/' ), '--existing', file( 'src/main/resources/' )
 		}
 	}
 }
 mixin {
-	add sourceSets.main, "${mod_id}.refmap.json"
+	add sourceSets.main, "${ mod_id }.refmap.json"
 	
-	config "${mod_id}.mixins.json"
+	config "${ mod_id }.mixins.json"
 }
 
-sourceSets.main.resources {srcDir 'src/generated/resources'}
+sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-	mavenCentral()
+	mavenCentral( )
 }
 
 dependencies {
 	minecraft "net.minecraftforge:forge:1.20.1-47.4.20"
 	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	testImplementation platform( 'org.junit:junit-bom:6.0.0' )
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	implementation "org.apache.groovy:groovy:6.0.0"
-	jarJar("org.apache.groovy:groovy:6.0.0") {
+	jarJar( "org.apache.groovy:groovy:6.0.0" ) {
 		jarJar.ranged it, groovy_version_range
 	}
 }
 
 jarJar {
-	enable()
+	enable( )
 }
 
-tasks.named('processResources', ProcessResources).configure {
+tasks.named( 'processResources', ProcessResources ).configure {
 	def replaceProperties = [
 		minecraft_version_range: minecraft_version_range,
 		forge_version_range: forge_version_range,
@@ -108,12 +112,12 @@ tasks.named('processResources', ProcessResources).configure {
 	
 	inputs.properties replaceProperties
 	
-	filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-		expand replaceProperties + [project: project]
+	filesMatching( [ 'META-INF/mods.toml', 'pack.mcmeta' ] ) {
+		expand replaceProperties + [ project: project ]
 	}
 }
 
-tasks.named('jar', Jar).configure {
+tasks.named( 'jar', Jar ).configure {
 	manifest {
 		attributes(
 			[
@@ -123,7 +127,7 @@ tasks.named('jar', Jar).configure {
 				"Implementation-Title": project.name,
 				"Implementation-Version": mod_version,
 				"Implementation-Vendor": mod_authors,
-				"Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+				"Implementation-Timestamp": new Date( ).format( "yyyy-MM-dd'T'HH:mm:ssZ" )
 			]
 		)
 	}
@@ -131,14 +135,22 @@ tasks.named('jar', Jar).configure {
 	finalizedBy 'reobfJar'
 }
 
-tasks.named('jarJar') {
+tasks.named( 'jarJar' ) {
 	finalizedBy 'reobfJarJar'
 }
 
-tasks.named('build') {
+tasks.named( 'build' ) {
 	dependsOn 'jarJar'
 }
 
-tasks.withType(JavaCompile).configureEach {
+tasks.withType( JavaCompile ).configureEach {
 	options.encoding = 'UTF-8'
+}
+
+tasks.withType( GroovyCompile ).configureEach {
+	groovyOptions.encoding = 'UTF-8'
+}
+
+test {
+	useJUnitPlatform( )
 }

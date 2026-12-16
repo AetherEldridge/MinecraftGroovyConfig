@@ -1,0 +1,79 @@
+package studio.mnohrato.minecraftgroovyconfig.cfgio
+
+/**
+ * 配置脚本的基类。GroovyShell 编译出来的脚本类会继承它。
+ * <p>
+ * 顶层赋值 {@code name = 'demo'} 会被 {@link #setProperty} 截获，
+ * 写入当前文档；顶层的 {@code server { ... }} 则进入 {@link #methodMissing}。
+ * 文档本身放在 Binding 里，避免配置键和脚本基类的属性重名。
+ */
+abstract class ConfigScript extends Script
+{
+	private static final String DOCUMENT_KEY = '__configDslDocument__'
+	
+	ConfigScript()
+	{
+		super( )
+	}
+	
+	ConfigScript( Binding binding )
+	{
+		super( binding )
+	}
+	
+	/** 由读取器在脚本运行前调用。 */
+	void attachDocument( ConfigDocument document )
+	{
+		getBinding( ).setVariable( DOCUMENT_KEY, document )
+	}
+	
+	private ConfigDocument document()
+	{
+		if( !getBinding( ).hasVariable( DOCUMENT_KEY ) ) throw new ConfigException( "The configuration script hasn't been linked to a ConfigDocument yet" )
+		return ( ConfigDocument )getBinding( ).getVariable( DOCUMENT_KEY )
+	}
+	
+	@Override
+	void setProperty( String property, Object newValue )
+	{
+		if( property == 'binding' || property == 'metaClass' )
+		{
+			super.setProperty( property, newValue )
+			return
+		}
+		document( ).put( property, newValue )
+	}
+	
+	@Override
+	Object getProperty( String property )
+	{
+		if( property == 'binding' || property == 'metaClass' ) return super.getProperty( property )
+		ConfigDocument current = document( )
+		if( current.containsKey( property ) ) return current.get( property )
+		return super.getProperty( property )
+	}
+	
+	Action action( Closure body, String source )
+	{
+		Action.of( body, source )
+	}
+	
+	Action action( Closure body )
+	{
+		Action.from( body )
+	}
+	
+	/** 顶层的 {@code server { ... }} 在这里变成一个顶层条目。 */
+	def methodMissing( String name, Object args )
+	{
+		Object[] values = args instanceof Object[] ? ( Object[] )args : [ args ] as Object[]
+		if( values.length == 1 && values[ 0 ] instanceof Closure )
+		{
+			ConfigDocument child = new ConfigDocument( )
+			document( ).put( name, child )
+			ConfigBlock.runBlock( name, child, ( Closure )values[ 0 ] )
+			return child
+		}
+		throw new MissingMethodException( name, getClass( ), values )
+	}
+}
