@@ -1,4 +1,5 @@
 package studio.mnohrato.minecraftgroovyconfig;
+
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -15,9 +16,8 @@ public class MCGCConfig
 	private static final ForgeConfigSpec SPEC = BUILDER.build( );
 	
 	@SubscribeEvent
-	static void onLoad( ModConfigEvent event )
-	{
-	}
+	public static void onLoad( ModConfigEvent event )
+	{ }
 	
 	public static ForgeConfigSpec spec( )
 	{
