@@ -1,6 +1,10 @@
-package studio.mnohrato.minecraftgroovyconfig.cfgio
+package studio.mnohrato.minecraftgroovyconfig.api
 
 import groovy.transform.PackageScope
+import studio.mnohrato.minecraftgroovyconfig.cfgio.Action
+import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigReader
+import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter
+import studio.mnohrato.minecraftgroovyconfig.cfgio.RawValue
 
 import java.lang.reflect.Array
 import java.nio.charset.StandardCharsets
@@ -51,8 +55,8 @@ final class GroovyConfigSpec
 	/**
 	 * 构造与首次安装时生成的配置文件一致的文档。
 	 * <br/>
-	 * 由 {@code defineRaw} 声明的条目保留为 {@link RawValue} 占位符，因此可以直接交给
-	 * {@link GroovyConfigWriter} 写出；由 {@code defineOmitted} 声明的条目不包含在内。
+	 * 由 {@code defineRaw} 声明的条目保留为 {@link studio.mnohrato.minecraftgroovyconfig.cfgio.RawValue} 占位符，因此可以直接交给
+	 * {@link studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter} 写出；由 {@code defineOmitted} 声明的条目不包含在内。
 	 * 每次调用都返回独立副本。
 	 */
 	GroovyConfigDocument createTemplateDocument()
@@ -64,7 +68,7 @@ final class GroovyConfigSpec
 	 * 构造已经求值的默认文档，包含会生成到文件中的全部条目（raw 源码此时已经求值），
 	 * 不包含由 {@code defineOmitted} 声明的条目。每次调用都返回独立副本。
 	 * <br/>
-	 * 如果文档中含有无法由 {@link GroovyConfigWriter} 写回的类型，请用 {@link #ensureFile(Path)}
+	 * 如果文档中含有无法由 {@link studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter} 写回的类型，请用 {@link #ensureFile(Path)}
 	 * 或 {@link #load(Path)} 来写出文件，它们会保留 raw 源码。
 	 */
 	GroovyConfigDocument createDefaultDocument()
@@ -77,7 +81,7 @@ final class GroovyConfigSpec
 	 * {@code defineOmitted} 声明的条目）按默认值补全；配置块会递归处理。
 	 * 同时补充声明过的 import。返回传入的同一个文档。
 	 *
-	 * @throws GroovyConfigException 文件中某个键的块/值结构与声明不一致时抛出
+	 * @throws studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException 文件中某个键的块/值结构与声明不一致时抛出
 	 */
 	GroovyConfigDocument applyDefaults( GroovyConfigDocument document )
 	{
@@ -370,7 +374,7 @@ final class GroovyConfigSpec
 		}
 		
 		/**
-		 * 声明一个会被写入生成文件的默认值。值必须能由 {@link GroovyConfigWriter} 写回；
+		 * 声明一个会被写入生成文件的默认值。值必须能由 {@link studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter} 写回；
 		 * 否则会在 {@link #build()} 时报错，此时改用 {@link #defineRaw} 或
 		 * {@link #defineOmitted}。
 		 */
@@ -415,7 +419,7 @@ final class GroovyConfigSpec
 		 * 否则由 {@link #load} / {@link #applyDefaults} 提供这个默认值。
 		 * <br/>
 		 * 注意：{@link #load} 会把这个默认值补进返回的文档，因此如果把返回的文档整份
-		 * 用 {@link GroovyConfigWriter} 写回文件，这个条目也会被写出。
+		 * 用 {@link studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter} 写回文件，这个条目也会被写出。
 		 */
 		Builder defineOmitted( String key, Object defaultValue )
 		{

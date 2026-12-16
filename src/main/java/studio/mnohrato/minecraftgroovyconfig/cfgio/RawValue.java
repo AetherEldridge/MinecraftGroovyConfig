@@ -1,5 +1,7 @@
 package studio.mnohrato.minecraftgroovyconfig.cfgio;
 
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigSpec;
+
 /**
  * 直接写入配置文件的 Groovy 源码片段。
  * <p>

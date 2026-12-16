@@ -1,5 +1,8 @@
 package studio.mnohrato.minecraftgroovyconfig.cfgio
 
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+
 /**
  * 配置块的委托对象。块的闭包以 DELEGATE_FIRST 策略对它求值：
  * <ul>

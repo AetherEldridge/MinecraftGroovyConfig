@@ -1,4 +1,4 @@
-package studio.mnohrato.minecraftgroovyconfig.cfgio;
+package studio.mnohrato.minecraftgroovyconfig.api;
 
 /**
  * 配置读写过程中抛出的统一异常。

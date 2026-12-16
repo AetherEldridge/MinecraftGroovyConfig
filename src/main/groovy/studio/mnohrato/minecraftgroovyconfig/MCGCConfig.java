@@ -5,8 +5,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.fml.loading.FMLPaths;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigDocument;
-import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigSpec;
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument;
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigSpec;
 
 import java.nio.file.Path;
 

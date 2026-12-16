@@ -4,6 +4,7 @@ import groovy.lang.Closure;
 import groovy.lang.GroovyShell;
 import org.codehaus.groovy.control.CompilationFailedException;
 import org.jetbrains.annotations.NotNull;
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException;
 
 import java.util.Objects;
 

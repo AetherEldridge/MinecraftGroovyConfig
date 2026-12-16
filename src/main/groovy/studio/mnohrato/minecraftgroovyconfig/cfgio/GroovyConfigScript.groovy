@@ -1,5 +1,8 @@
 package studio.mnohrato.minecraftgroovyconfig.cfgio
 
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+
 /**
  * 配置脚本的基类。GroovyShell 编译出来的脚本类会继承它。
  * <br/>

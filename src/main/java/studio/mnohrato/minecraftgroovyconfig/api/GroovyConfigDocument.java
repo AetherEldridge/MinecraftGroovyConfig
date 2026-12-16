@@ -1,4 +1,4 @@
-package studio.mnohrato.minecraftgroovyconfig.cfgio;
+package studio.mnohrato.minecraftgroovyconfig.api;
 
 import groovy.lang.GroovyObjectSupport;
 import groovy.lang.MissingPropertyException;

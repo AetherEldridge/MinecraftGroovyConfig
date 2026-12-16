@@ -2,6 +2,9 @@ package studio.mnohrato.minecraftgroovyconfig
 
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigSpec
 import studio.mnohrato.minecraftgroovyconfig.cfgio.*
 import studio.mnohrato.minecraftgroovyconfig.example.LogLevel
 

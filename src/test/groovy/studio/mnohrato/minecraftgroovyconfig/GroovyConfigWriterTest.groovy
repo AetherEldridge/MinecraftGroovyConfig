@@ -3,7 +3,7 @@ package studio.mnohrato.minecraftgroovyconfig
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import studio.mnohrato.minecraftgroovyconfig.cfgio.Action
-import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
 import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigReader
 import studio.mnohrato.minecraftgroovyconfig.cfgio.GroovyConfigWriter
 import studio.mnohrato.minecraftgroovyconfig.cfgio.RawValue

@@ -1,5 +1,8 @@
 package studio.mnohrato.minecraftgroovyconfig.cfgio
 
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
+
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Modifier
 import java.lang.reflect.RecordComponent

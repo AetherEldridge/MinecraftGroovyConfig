@@ -8,6 +8,7 @@ import org.codehaus.groovy.classgen.GeneratorContext
 import org.codehaus.groovy.control.CompilePhase
 import org.codehaus.groovy.control.SourceUnit
 import org.codehaus.groovy.control.customizers.CompilationCustomizer
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
 
 /**
  * 编译期改写器：把 {@code action { ... }} 变成

@@ -3,6 +3,8 @@ package studio.mnohrato.minecraftgroovyconfig.cfgio
 
 import org.codehaus.groovy.control.CompilationFailedException
 import org.codehaus.groovy.control.CompilerConfiguration
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigDocument
+import studio.mnohrato.minecraftgroovyconfig.api.GroovyConfigException
 
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
