@@ -84,7 +84,7 @@ dependencies {
 	testImplementation platform( 'org.junit:junit-bom:6.0.0' )
 	testImplementation 'org.junit.jupiter:junit-jupiter'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	implementation "org.apache.groovy:groovy:6.0.0"
+	minecraftLibrary "org.apache.groovy:groovy:6.0.0"
 	jarJar( "org.apache.groovy:groovy:6.0.0" ) {
 		jarJar.ranged it, groovy_version_range
 	}
@@ -148,6 +148,7 @@ tasks.withType( JavaCompile ).configureEach {
 }
 
 tasks.withType( GroovyCompile ).configureEach {
+	options.encoding = 'UTF-8'
 	groovyOptions.encoding = 'UTF-8'
 }
 

@@ -405,6 +405,11 @@ final class GroovyConfigSpec
 			return defineRawValue( key, source, true, defaultValue )
 		}
 		
+		Builder defineRawAction( String key, String source )
+		{
+			return defineRaw( key, Action.of( source ), source )
+		}
+		
 		/**
 		 * 声明一个不写入生成文件的默认值。玩家在文件里写了这个键时使用文件中的值，
 		 * 否则由 {@link #load} / {@link #applyDefaults} 提供这个默认值。
