@@ -12,7 +12,7 @@
 This mod adds a configuration syntax based on the Groovy language to Minecraft, along with support for the Groovy
 runtime.
 
-## [Document](document-en_us.md)
+## [Usage](usage-en_us.md)
 
 > Not completed. The link is currently invalid.
 

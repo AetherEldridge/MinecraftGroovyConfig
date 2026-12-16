@@ -11,7 +11,7 @@
 
 此模组为 Minecraft 添加了基于 Groovy 语言的配置语法格式，同时添加了 Groovy 运行时支持。
 
-## [文档](document-zh_cn.md)
+## [使用方法](usage-zh_cn.md)
 
 > 未完成，此链接当前无效。
 
