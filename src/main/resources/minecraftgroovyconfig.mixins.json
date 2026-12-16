@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "studio.mnohrato.minecraftgroovyconfig.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "minecraftgroovyconfig.refmap.json",
+  "mixins": [
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
