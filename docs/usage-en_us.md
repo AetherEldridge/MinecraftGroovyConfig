@@ -111,6 +111,24 @@ tasks.withType( GroovyCompile ).configureEach {
 }
 ```
 
+If you do not need to write Groovy codes or build a JiJ structure, you can just modify as the following:
+
+```groovy
+repositories {
+    //==========================================================
+    mavenCentral( )
+    //==========================================================
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.4.20"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    //==========================================================
+	implementation "org.apache.groovy:groovy:6.0.0"
+    //==========================================================
+}
+```
+
 ### Configuration Writing
 
 Configurations are written using `GroovyConfigSpec`.

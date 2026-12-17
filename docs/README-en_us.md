@@ -14,8 +14,6 @@ runtime.
 
 ## [Usage](usage-en_us.md)
 
-> Not completed. The link is currently invalid.
-
 ## Compatibility
 
 - This mod is made using Forge 47.4.20 and Minecraft 1.20.1;

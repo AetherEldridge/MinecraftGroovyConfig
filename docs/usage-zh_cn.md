@@ -108,6 +108,24 @@ tasks.withType( GroovyCompile ).configureEach {
 }
 ```
 
+如果你并不需要编写 Groovy 代码或者不需要 JiJ 架构，只需要按照以下内容添加即可。
+
+```groovy
+repositories {
+    //==========================================================
+    mavenCentral( )
+    //==========================================================
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.4.20"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    //==========================================================
+	implementation "org.apache.groovy:groovy:6.0.0"
+    //==========================================================
+}
+```
+
 ### 配置写法
 
 配置使用 `GroovyConfigSpec` 编写。
